@@ -163,7 +163,7 @@ function render() {
   $('sourceUpdated').textContent = [feedStatus.yt,feedStatus.ig].filter(Boolean).join(' · ') || 'Checking latest creator feeds…';
   $('sourceList').classList.toggle('reelLayout',layout==='reels');
   $('sourceList').innerHTML = arr.length ? (layout==='reels' ? contentMarkup(arr[Math.min(current,arr.length-1)],Math.min(current,arr.length-1)) : arr.slice(0,60).map(contentMarkup).join('')) :
-    `<div class="empty">No matching posts yet. Choose another topic or add a public YouTube or Instagram URL below. Scheduled YouTube discovery starts after deploying and running the feed workflow.</div>`;
+    `<div class="empty">${tab==='saved'?'No saved posts yet. Tap ♡ Save on a video to bookmark it.':'No matching posts yet. Choose another topic, tap Fetch latest posts, or add a public YouTube or Instagram URL below.'}</div>`;
   const nav = $('reelNav');
   nav.hidden = layout !== 'reels';
   if (layout==='reels') { current = Math.max(0,Math.min(current,arr.length-1)); $('reelPosition').textContent = arr.length ? `${current+1} of ${arr.length}` : '0 of 0'; }
