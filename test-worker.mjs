@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import worker from './worker.js';
+const old=globalThis.fetch;
+let failures=0;
+globalThis.fetch=async (url) => {
+  if (!String(url).includes('youtube.com/feeds/videos.xml')) throw Error('Unexpected network request');
+  const example='<feed xmlns="http://www.w3.org/2005/Atom"><entry><yt:videoId>8urzOH10LEM</yt:videoId><title>Learn &amp; Remember</title><published>2026-12-27T10:00:00+00:00</published></entry></feed>';
+  return new Response(example,{status:200});
+};
+const result=await worker.fetch(new Request('https://example.workers.dev/refresh'),{});
+const data=await result.json();
+assert.equal(result.status,200);
+assert.equal(data.sources_ok,9);
+assert.equal(data.items.length,1);
+assert.equal(data.items[0].title,'Learn & Remember');
+assert.equal(data.instagram_enabled,false);
+assert.equal(data.items[0].type,'youtube');
+assert.ok(result.headers.get('Access-Control-Allow-Origin'));
+globalThis.fetch=async ()=>{failures++;throw Error('Blocked feed');};
+const bad=await worker.fetch(new Request('https://example.workers.dev/refresh'),{});
+const error=await bad.json();
+assert.equal(bad.status,503);
+assert.equal(error.errors.length,9);
+assert.equal(failures,9);
+globalThis.fetch=old;
+console.log('PASS: Worker XML parsing, metadata, deduplication, CORS, empty-feed failure');

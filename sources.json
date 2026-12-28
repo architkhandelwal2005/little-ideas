@@ -1,0 +1,19 @@
+{
+  "youtube_channels": [
+    {"name":"Ali Abdaal","channel_id":"UCoOae5nYA7VqaXzerajD0lg","topics":["Productivity & habits","Business & entrepreneurship"]},
+    {"name":"TED-Ed","channel_id":"UCsooa4yRKGN_zEE8iknghZA","topics":["Psychology & human behaviour","Science & technology","History & interesting facts"]},
+    {"name":"The Plain Bagel","channel_id":"UCFCEuCsyWP0YkP3CZ3Mr01Q","topics":["Personal finance"]},
+    {"name":"Two Cents","channel_id":"UCL8w_A8p8P1HWI3k6PR5Z6w","topics":["Personal finance"]},
+    {"name":"Charisma on Command","channel_id":"UCU_W0oE_ock8bWKjALiGs8Q","topics":["Communication & relationships","Psychology & human behaviour"]},
+    {"name":"Kurzgesagt","channel_id":"UCsXVk37bltHxD1rDPwtNM8Q","topics":["Science & technology","Philosophy & life lessons"]},
+    {"name":"Veritasium","channel_id":"UCHnyfMqiRRG1u-2MsSQLbXA","topics":["Science & technology","History & interesting facts"]},
+    {"name":"CrashCourse","channel_id":"UCX6b17PVsYBQ0ip5gyeme-Q","topics":["History & interesting facts","Philosophy & life lessons","Psychology & human behaviour"]},
+    {"name":"ColdFusion","channel_id":"UC4QZ_LsYcvcq7qOsOhpAX4A","topics":["Science & technology","Business & entrepreneurship","History & interesting facts"]}
+  ],
+  "instagram_accounts": [
+    {"username":"aliabdaal","topics":["Productivity & habits","Business & entrepreneurship"]},
+    {"username":"charismaoncommand","topics":["Communication & relationships","Psychology & human behaviour"]},
+    {"username":"kurzgesagt","topics":["Science & technology","Philosophy & life lessons"]}
+  ],
+  "instagram_post_urls": []
+}

@@ -1,0 +1,1 @@
+{"name":"little-ideas-on-demand","private":true,"type":"module","scripts":{"test":"node test-worker.mjs"}}
