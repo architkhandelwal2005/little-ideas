@@ -159,7 +159,7 @@ function contentMarkup(x,i) {
 }
 function render() {
   const arr = filtered();
-  $('sourceCount').textContent = `${arr.length} posts · ${state.saved.length} saved · Originals remain on creator platforms`;
+  $('sourceCount').textContent = `${arr.length} ${arr.length===1?'post':'posts'} · ${state.saved.length} saved · Originals remain on creator platforms`;
   $('sourceUpdated').textContent = [feedStatus.yt,feedStatus.ig].filter(Boolean).join(' · ') || 'Checking latest creator feeds…';
   $('sourceList').classList.toggle('reelLayout',layout==='reels');
   $('sourceList').innerHTML = arr.length ? (layout==='reels' ? contentMarkup(arr[Math.min(current,arr.length-1)],Math.min(current,arr.length-1)) : arr.slice(0,60).map(contentMarkup).join('')) :
