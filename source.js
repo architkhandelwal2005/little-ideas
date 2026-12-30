@@ -7,22 +7,23 @@ const TOPICS = ['Productivity & habits','Business & entrepreneurship','Psycholog
 let state;
 try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { state = {}; }
 for (const key of ['links','saved','hidden']) if (!Array.isArray(state[key])) state[key] = [];
-let youtube = [], instagram = [], tab = 'all', topic = 'All topics', query = '', layout = 'feed', current = 0, feedStatus = {yt: '', ig: ''};
+let youtube = [], instagram = [], tab = 'all', topic = 'All topics', query = '', layout = 'reels', current = 0, feedStatus = {yt: '', ig: ''};
+const CURATED = new Set(['Penguin Books UK','Penguin Random House','Simon & Schuster Books','Talks at Google','Big Think','The Royal Institution','TED']);
 
 // The user's personal backend endpoint; no tokens are stored in the PWA.
 const ENDPOINT_KEY = 'littleideas-refresh-endpoint-v1';
 const DEFAULT_ENDPOINT = 'https://little-ideas-refresh.architkhandelwal2005.workers.dev';
-const LAST_KEY = 'littleideas-live-feed-v1';
+const LAST_KEY = 'littleideas-live-feed-v2';
 let liveInProgress = false;
 let lastUpdated = '';
 function loadLastLive() {
   try {
     const saved=JSON.parse(localStorage.getItem(LAST_KEY)||'null');
     if(saved?.items?.length){
-      youtube=saved.items.filter(x=>x.type==='youtube').map(normalize).filter(Boolean);
+      youtube=saved.items.filter(x=>x.type==='youtube'&&CURATED.has(x.channel)).map(normalize).filter(Boolean);
       instagram=saved.items.filter(x=>x.type==='instagram').map(normalize).filter(Boolean);
       lastUpdated=saved.updated || '';
-      feedStatus.yt='YouTube '+youtube.length+' videos (last refresh)';
+      feedStatus.yt=youtube.length+' curated videos';
       feedStatus.ig=instagram.length?'Instagram '+instagram.length+' posts (last refresh)':'Instagram account discovery not connected';
       return true;
     }
@@ -41,7 +42,7 @@ function backendUrl() {
 async function refreshNow() {
   if(liveInProgress)return;
   const endpoint=backendUrl();
-  if(!endpoint){$('liveStatus').textContent='Enter your HTTPS Worker URL below to fetch new posts on demand. Without it, only the last published feed can be reloaded.';return;}
+  if(!endpoint){$('liveStatus').textContent='Refresh service URL is invalid. The published feed is still available.';return;}
   liveInProgress=true;
   $('refreshNow').disabled=true;
   $('refreshNow').textContent='Refreshing…';
@@ -53,20 +54,21 @@ async function refreshNow() {
     const data=await resp.json();
     if(!resp.ok)throw Error(data?.error || ('Server returned '+resp.status+(data?.errors?.length ? ': '+data.errors[0].message : '')));
     if(!Array.isArray(data.items) || !data.items.length)throw Error('No valid posts returned');
-    const yt=data.items.filter(x=>x.type==='youtube').map(normalize).filter(Boolean);
+    const yt=data.items.filter(x=>x.type==='youtube'&&CURATED.has(x.channel)).map(normalize).filter(Boolean);
     const ig=data.items.filter(x=>x.type==='instagram').map(normalize).filter(Boolean);
+    if(!yt.length&&!ig.length)throw Error('Curated feeds are not available yet');
     if(yt.length || ig.length) {
       // A partial upstream failure must not erase existing posts from other sources.
-      if(yt.length) youtube=[...new Map([...yt,...youtube].map(x=>[x.id,x])).values()].slice(0,250);
+      if(yt.length) youtube=data.sources_ok===data.sources_total?yt:[...new Map([...yt,...youtube].map(x=>[x.id,x])).values()].slice(0,250);
       if(ig.length) instagram=[...new Map([...ig,...instagram].map(x=>[x.id,x])).values()].slice(0,250);
       lastUpdated=data.updated||new Date().toISOString();
       try{localStorage.setItem(LAST_KEY,JSON.stringify({updated:lastUpdated,items:[...youtube,...instagram]}));}catch{}
     }
     const failures=Array.isArray(data.errors)?data.errors:[];
     const igLabel=data.instagram_enabled?(ig.length?ig.length+' Instagram posts':'Instagram API returned no posts'):'Instagram auto-discovery not connected';
-    feedStatus.yt='YouTube '+youtube.length+' videos';
+    feedStatus.yt=youtube.length+' curated videos';
     feedStatus.ig=igLabel;
-    $('liveStatus').textContent='Updated '+new Date(lastUpdated).toLocaleString()+'. '+yt.length+' YouTube entries fetched; '+igLabel+'.'+(failures.length?' '+failures.length+' source(s) failed.':'');
+    $('liveStatus').textContent=data.fallback?'Showing the published book selection while YouTube is temporarily unavailable. New posts will be checked automatically.':'Updated '+new Date(lastUpdated).toLocaleString()+'. '+yt.length+' curated videos fetched; '+igLabel+'.'+(failures.length?' '+failures.length+' source(s) failed.':'');
     render();
   } catch(err){
     $('liveStatus').textContent='Refresh failed: '+(err.name==='AbortError'?'request timed out':err.message)+'. Your previous feed is preserved.';
@@ -74,7 +76,7 @@ async function refreshNow() {
     clearTimeout(timer);
     liveInProgress=false;
     $('refreshNow').disabled=false;
-    $('refreshNow').textContent='↻ Fetch latest posts';
+    $('refreshNow').textContent='↻ Refresh now';
   }
 }
 
@@ -106,17 +108,17 @@ function normalize(item) {
   if (!v) return null;
   return {...v, title:String(item.title || (v.type === 'instagram' ? 'Instagram Reel / post' : 'YouTube video')).slice(0,230),
     channel:String(item.channel || 'Your collection').slice(0,100), published:String(item.published || ''),
-    topics:Array.isArray(item.topics) ? item.topics.filter(t => TOPICS.includes(t)) : []};
+    topics:Array.isArray(item.topics) ? item.topics.filter(t => TOPICS.includes(t)) : [],
+    category:['book','speaker'].includes(item.category)?item.category:'personal'};
 }
 function allPosts() {
   const map = new Map();
-  for (const input of [...youtube, ...instagram, ...state.links]) {
+  for (const input of [...state.links.slice().reverse(), ...youtube, ...instagram]) {
     const item = normalize(input); if (!item) continue;
     const key = item.type + ':' + item.id;
     map.set(key, {...(map.get(key) || {}), ...item});
   }
-  return [...map.values()].filter(x => !state.hidden.includes(x.type + ':' + x.id))
-    .sort((a,b) => (b.published || '').localeCompare(a.published || ''));
+  return [...map.values()].filter(x => !state.hidden.includes(x.type + ':' + x.id));
 }
 function filtered() {
   return allPosts().filter(x => (tab === 'all' || (tab === 'saved' ? state.saved.includes(x.type + ':' + x.id) : x.type === tab)) &&
@@ -129,8 +131,8 @@ function embed(i) {
   node.dataset.loaded = '1';
   if (x.type === 'youtube') {
     const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.id) + '?playsinline=1';
-    frame.title = x.title; frame.loading = 'lazy'; frame.allowFullscreen = true;
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.id) + '?playsinline=1&autoplay=1&mute=1&rel=0';
+    frame.title = x.title; frame.loading = 'eager'; frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share');
     node.classList.add('videoFrame'); node.replaceChildren(frame);
@@ -150,55 +152,54 @@ function embed(i) {
 function contentMarkup(x,i) {
   const id = x.type + ':' + x.id;
   const isSaved = state.saved.includes(id);
-  const short = x.type==='youtube' && /(?:^|[\s#])shorts?(?:\s|$)/i.test(x.title);
   const topics = x.topics.slice(0,2).map(t=>`<span class="topicPill">${esc(t)}</span>`).join('');
-  return `<article class="sourcecard" data-card="${i}"><div class="sourcehead"><span>${x.type==='youtube'?'YouTube':'Instagram'} · ${esc(x.channel)}</span><button class="sourceSave" data-save="${esc(id)}" aria-label="${isSaved?'Unsave':'Save'} video">${isSaved?'♥ Saved':'♡ Save'}</button></div>
-    <h3>${esc(x.title)}</h3><div class="metaLine">${x.published?`<small>${esc(x.published.slice(0,10))}</small>`:''}${short?'<small>Tagged Short</small>':''}</div>
-    <div class="mediaPlaceholder" id="media-${i}"><button class="watchPlay" data-play="${i}" aria-label="Load the original ${esc(x.type)} player">▶ Watch original ${x.type==='youtube'?'video':'Reel / post'}</button><span>Original creator's player · internet required</span></div>
-    <div class="topicPills">${topics}</div><div class="cardActions"><a class="sourceLink" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Open original ↗</a><button class="quietBtn" data-hide="${esc(id)}">Hide</button></div></article>`;
+  const kind=x.category==='book'?'From books':x.category==='speaker'?'Expert speaker':'Your link';
+  return `<article class="sourcecard" data-card="${i}"><div class="reelMedia"><div class="mediaPlaceholder" id="media-${i}"><span>Loading original video…</span></div></div>
+    <div class="reelDetails"><div class="sourcehead"><span>${esc(kind)} · ${esc(x.channel)}</span><button class="sourceSave" data-save="${esc(id)}" aria-label="${isSaved?'Unsave':'Save'} video">${isSaved?'♥ Saved':'♡ Save'}</button></div>
+    <h3>${esc(x.title)}</h3><div class="topicPills">${topics}</div><div class="cardActions"><a class="sourceLink" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Open on ${x.type==='youtube'?'YouTube':'Instagram'} ↗</a><button class="quietBtn" data-hide="${esc(id)}">Hide</button></div></div></article>`;
 }
 function render() {
   const arr = filtered();
-  $('sourceCount').textContent = `${arr.length} ${arr.length===1?'post':'posts'} · ${state.saved.length} saved · Originals remain on creator platforms`;
-  $('sourceUpdated').textContent = [feedStatus.yt,feedStatus.ig].filter(Boolean).join(' · ') || 'Checking latest creator feeds…';
+  $('sourceCount').textContent = `${arr.length} ${arr.length===1?'video':'videos'} · ${state.saved.length} saved`;
+  $('sourceUpdated').textContent = feedStatus.yt || 'Loading books and talks…';
   $('sourceList').classList.toggle('reelLayout',layout==='reels');
   $('sourceList').innerHTML = arr.length ? (layout==='reels' ? contentMarkup(arr[Math.min(current,arr.length-1)],Math.min(current,arr.length-1)) : arr.slice(0,60).map(contentMarkup).join('')) :
-    `<div class="empty">${tab==='saved'?'No saved posts yet. Tap ♡ Save on a video to bookmark it.':'No matching posts yet. Choose another topic, tap Fetch latest posts, or add a public YouTube or Instagram URL below.'}</div>`;
+    `<div class="empty">${tab==='saved'?'No saved videos yet. Tap ♡ Save on a video to bookmark it.':'No videos match these filters. Check your connection or choose another topic.'}</div>`;
   const nav = $('reelNav');
-  nav.hidden = layout !== 'reels';
+  nav.hidden = layout !== 'reels' || !arr.length;
   if (layout==='reels') { current = Math.max(0,Math.min(current,arr.length-1)); $('reelPosition').textContent = arr.length ? `${current+1} of ${arr.length}` : '0 of 0'; }
   $('sourceList').querySelectorAll('[data-save]').forEach(b => b.onclick=()=>{
-    const key=b.dataset.save; state.saved=state.saved.includes(key) ? state.saved.filter(k=>k!==key) : [...state.saved,key]; saveState(); render();
+    const key=b.dataset.save; state.saved=state.saved.includes(key) ? state.saved.filter(k=>k!==key) : [...state.saved,key]; saveState();
+    if(tab==='saved')render();else{const saved=state.saved.includes(key);b.textContent=saved?'♥ Saved':'♡ Save';b.setAttribute('aria-label',saved?'Unsave video':'Save video');$('sourceCount').textContent=`${arr.length} ${arr.length===1?'video':'videos'} · ${state.saved.length} saved`;}
   });
   $('sourceList').querySelectorAll('[data-hide]').forEach(b => b.onclick=()=>{state.hidden.push(b.dataset.hide);saveState();render();});
-  $('sourceList').querySelectorAll('[data-play]').forEach(b => b.onclick=()=>embed(Number(b.dataset.play)));
   $('sourceFilters').querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===tab));
-  document.querySelectorAll('[data-layout]').forEach(b=>b.classList.toggle('active',b.dataset.layout===layout));
+  if(!watch.classList.contains('hidden')&&arr.length)embed(current);
 }
 const watch = $('watch');
 const section = document.createElement('div'); section.className='feedControls';
-section.innerHTML=`<label for="feedTopic">Learning topic</label><select id="feedTopic"><option>All topics</option>${TOPICS.map(t=>`<option>${esc(t)}</option>`).join('')}</select>
-<label for="feedSearch">Search creator posts</label><input id="feedSearch" type="search" placeholder="Search titles or creators…" autocomplete="off" />
-<div class="sourceFilters" id="layoutControls"><button class="active" type="button" data-layout="feed">Feed</button><button type="button" data-layout="reels">One at a time</button></div>
-<div class="reelNav" id="reelNav" hidden><button id="reelPrev" type="button">← Previous</button><span id="reelPosition"></span><button id="reelNext" type="button">Next →</button></div>`;
-watch.insertBefore(section,$('sourceUpdated'));
+section.innerHTML=`<div class="reelNav" id="reelNav"><button id="reelPrev" type="button" aria-label="Previous video">↑ Previous</button><span id="reelPosition"></span><button id="reelNext" type="button" aria-label="Next video">Next ↓</button></div>
+<details class="watchOptions"><summary>Topics and search</summary><label for="feedTopic">Learning topic</label><select id="feedTopic"><option>All topics</option>${TOPICS.map(t=>`<option>${esc(t)}</option>`).join('')}</select>
+<label for="feedSearch">Search videos</label><input id="feedSearch" type="search" placeholder="Search titles or speakers…" autocomplete="off" /></details>`;
+watch.insertBefore(section,$('linkForm'));
 const refreshControls=document.createElement('div');refreshControls.className='liveRefreshBox';
-refreshControls.innerHTML=`<button id="refreshNow" class="primary" type="button">↻ Fetch latest posts</button>
-<p class="note" id="liveStatus" role="status">Tap to fetch new public creator posts. Instagram account discovery requires separate Meta authorization.</p>
-<details><summary>Refresh service settings</summary><p class="note">The free Cloudflare refresh service is already connected. Change the URL only if you deploy a different Worker. No API key is needed for public YouTube channel feeds. Instagram automatic discovery additionally needs eligible Meta permissions and server-side secrets. Known Instagram Reel links can still be added manually.</p>
+refreshControls.innerHTML=`<p class="note" id="liveStatus" role="status">New books and talks load automatically.</p>
+<details><summary>Feed settings</summary><button id="refreshNow" class="quietBtn" type="button">↻ Refresh now</button><p class="note">Videos come from official book publishers and speaker venues. Instagram automatic discovery is not connected; you can still save a public Reel link.</p>
 <label for="refreshEndpoint">Your Cloudflare Worker URL</label><input type="url" id="refreshEndpoint" placeholder="https://little-ideas-refresh.YOUR-SUBDOMAIN.workers.dev" autocomplete="url" />
 <button class="quietBtn" id="saveEndpoint" type="button">Save URL on this iPhone</button></details>`;
 watch.insertBefore(refreshControls,section);
 $('refreshEndpoint').value=localStorage.getItem(ENDPOINT_KEY)||DEFAULT_ENDPOINT;
-$('saveEndpoint').onclick=()=>{const e=backendUrl();if(!e){$('liveStatus').textContent='Enter a valid HTTPS Worker origin without /refresh or any other path.';return;}localStorage.setItem(ENDPOINT_KEY,e);$('liveStatus').textContent='Saved service URL. Tap Fetch latest posts to update the feed.';};
+$('saveEndpoint').onclick=()=>{const e=backendUrl();if(!e){$('liveStatus').textContent='Enter a valid HTTPS Worker origin without /refresh or any other path.';return;}localStorage.setItem(ENDPOINT_KEY,e);$('liveStatus').textContent='Saved service URL. Videos update automatically when you open the app.';};
 $('refreshNow').onclick=refreshNow;
 
 $('feedTopic').onchange=e=>{topic=e.target.value;current=0;render();};
 $('feedSearch').oninput=e=>{query=e.target.value.trim();current=0;render();};
 $('sourceFilters').querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{tab=b.dataset.filter;current=0;render();});
-section.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{layout=b.dataset.layout;current=0;render();});
 $('reelPrev').onclick=()=>{current=Math.max(0,current-1);render();};
 $('reelNext').onclick=()=>{current=Math.min(filtered().length-1,current+1);render();};
+let touchY=0,touchX=0;
+$('sourceList').addEventListener('touchstart',e=>{touchY=e.changedTouches[0].screenY;touchX=e.changedTouches[0].screenX;},{passive:true});
+$('sourceList').addEventListener('touchend',e=>{const dy=e.changedTouches[0].screenY-touchY,dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.4){current=Math.max(0,Math.min(filtered().length-1,current+(dy<0?1:-1)));render();}},{passive:true});
 $('linkForm').onsubmit=e=>{e.preventDefault();const url = valid($('linkUrl').value.trim());
   if (!url) {notice('Paste a valid public YouTube video or Instagram Reel/post URL.');return;}
   const entry={...url,title:$('linkTitle').value.trim() || (url.type==='instagram'?'Saved Instagram Reel/post':'Saved YouTube video'),channel:'Your collection',published:new Date().toISOString(),topics:[]};
@@ -222,16 +223,20 @@ $('importVideos').onchange=async e=>{
 };
 $('restoreHidden').onclick=()=>{state.hidden=[];saveState();render();$('backupStatus').textContent='All hidden posts restored.';};
 const watchButton=document.querySelector('.nav[data-tab="watch"]');
-if(watchButton)watchButton.onclick=()=>{document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!=='watch'));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b===watchButton));render();window.scrollTo(0,0);};
+let booting=true;
+if(watchButton)watchButton.onclick=()=>{document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!=='watch'));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b===watchButton));render();window.scrollTo(0,0);if(!booting&&Date.now()-Date.parse(lastUpdated||0)>15*60*1000)refreshNow();};
 async function refresh(url,kind) {
   try {
     const resp=await fetch(url+'?v='+Date.now(),{cache:'no-store'});if(!resp.ok)throw Error('HTTP '+resp.status);
     const data=await resp.json();
-    if(kind==='yt') {youtube=(data.items||[]).filter(x=>x.type==='youtube').map(normalize).filter(Boolean); feedStatus.yt='YouTube '+youtube.length+' posts'+(data.updated?' · '+new Date(data.updated).toLocaleDateString():'');}
+    if(kind==='yt') {youtube=(data.items||[]).filter(x=>x.type==='youtube'&&CURATED.has(x.channel)).map(normalize).filter(Boolean); feedStatus.yt=youtube.length+' curated videos';}
     else {instagram=(data.items||[]).map(normalize).filter(x=>x?.type==='instagram');feedStatus.ig=instagram.length ? 'Instagram '+instagram.length+' posts' : 'Instagram automatic discovery needs Meta access';}
     render();
   } catch {feedStatus[kind]=kind==='yt'?'YouTube feed unavailable/offline':'Instagram feed unavailable/offline';render();}
 }
-if (!loadLastLive()){refresh('./feed.json','yt');refresh('./instagram_feed.json','ig');}else{render();}
-render();
+if (!loadLastLive())refresh('./feed.json','yt').finally(()=>refreshNow());
+else{render();refreshNow();}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-Date.parse(lastUpdated||0)>15*60*1000)refreshNow();});
+watchButton?.click();
+booting=false;
 })();
