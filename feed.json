@@ -1,16 +1,37 @@
 {
-  "updated": "2026-12-30T07:29:12.349009+00:00",
-  "sources_ok": 1,
+  "updated": "2026-12-30T08:45:29.330520+00:00",
+  "sources_ok": 7,
   "sources_total": 7,
-  "errors": [
-    "Penguin Books UK: HTTPError: HTTP Error 503: Service Unavailable",
-    "Penguin Random House: HTTPError: HTTP Error 503: Service Unavailable",
-    "Simon & Schuster Books: HTTPError: HTTP Error 503: Service Unavailable",
-    "Talks at Google: HTTPError: HTTP Error 503: Service Unavailable",
-    "Big Think: HTTPError: HTTP Error 503: Service Unavailable",
-    "The Royal Institution: HTTPError: HTTP Error 503: Service Unavailable"
-  ],
+  "errors": [],
   "items": [
+    {
+      "id": "zz8SUQtkFxk",
+      "type": "youtube",
+      "title": "Author Ashley Elston shows the butcher paper she used to write ANATOMY OF AN ALIBI",
+      "channel": "Penguin Random House",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-12-28T15:00:10+00:00",
+      "url": "https://www.youtube.com/watch?v=zz8SUQtkFxk",
+      "duration_seconds": 66
+    },
+    {
+      "id": "E5baVTdt5Mg",
+      "type": "youtube",
+      "title": "What Andrew Ross Sorkin Hopes that You Take From His Book 1929",
+      "channel": "Penguin Random House",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-12-25T01:00:06+00:00",
+      "url": "https://www.youtube.com/watch?v=E5baVTdt5Mg",
+      "duration_seconds": 57
+    },
     {
       "id": "58vpITulgJE",
       "type": "youtube",
@@ -22,33 +43,8 @@
       ],
       "category": "book",
       "published": "2026-12-24T17:30:24+00:00",
-      "url": "https://www.youtube.com/watch?v=58vpITulgJE"
-    },
-    {
-      "id": "7QY-cyLSuuk",
-      "type": "youtube",
-      "title": "We're rounding out 2026 with the fabulous Marjan Kamali, author of THE LION WOMEN OF TEHRAN.",
-      "channel": "Simon & Schuster Books",
-      "topics": [
-        "Philosophy & life lessons",
-        "History & interesting facts"
-      ],
-      "category": "book",
-      "published": "2026-12-18T17:15:13+00:00",
-      "url": "https://www.youtube.com/watch?v=7QY-cyLSuuk"
-    },
-    {
-      "id": "CuqQRwAeLmw",
-      "type": "youtube",
-      "title": "The truth about Jo Brand's writing process? 😂 #podcast #author #writingadvice #jobrand #comedy",
-      "channel": "Penguin Books UK",
-      "topics": [
-        "Philosophy & life lessons",
-        "Psychology & human behaviour"
-      ],
-      "category": "book",
-      "published": "2026-11-23T15:14:46+00:00",
-      "url": "https://www.youtube.com/watch?v=CuqQRwAeLmw"
+      "url": "https://www.youtube.com/watch?v=58vpITulgJE",
+      "duration_seconds": 55
     },
     {
       "id": "lH4EOcF4ygI",
@@ -61,7 +57,36 @@
       ],
       "category": "speaker",
       "published": "2026-12-29T18:00:14+00:00",
-      "url": "https://www.youtube.com/watch?v=lH4EOcF4ygI"
+      "url": "https://www.youtube.com/watch?v=lH4EOcF4ygI",
+      "duration_seconds": 90
+    },
+    {
+      "id": "vvhrlRwKbAM",
+      "type": "youtube",
+      "title": "Andrew Ross Sorkin on the Research Process for His Book 1929",
+      "channel": "Penguin Random House",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-12-24T13:00:31+00:00",
+      "url": "https://www.youtube.com/watch?v=vvhrlRwKbAM",
+      "duration_seconds": 104
+    },
+    {
+      "id": "CuqQRwAeLmw",
+      "type": "youtube",
+      "title": "The truth about Jo Brand's writing process? 😂 #podcast #author #writingadvice #jobrand #comedy",
+      "channel": "Penguin Books UK",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-11-23T15:14:46+00:00",
+      "url": "https://www.youtube.com/watch?v=CuqQRwAeLmw",
+      "duration_seconds": 73
     },
     {
       "id": "kPJtsFKl3EI",
@@ -74,85 +99,8 @@
       ],
       "category": "book",
       "published": "2026-11-18T10:30:24+00:00",
-      "url": "https://www.youtube.com/watch?v=kPJtsFKl3EI"
-    },
-    {
-      "id": "fE2P6SKTvdI",
-      "type": "youtube",
-      "title": "All the books you need to read #bookrecommendations #bookpodcast #projecthailmary",
-      "channel": "Penguin Books UK",
-      "topics": [
-        "Philosophy & life lessons",
-        "Psychology & human behaviour"
-      ],
-      "category": "book",
-      "published": "2026-11-15T11:00:36+00:00",
-      "url": "https://www.youtube.com/watch?v=fE2P6SKTvdI"
-    },
-    {
-      "id": "4Uxv2RF9ssI",
-      "type": "youtube",
-      "title": "Book recommendations with Sophie Mackintosh #bookrecommendations #shorts #bookpodcast",
-      "channel": "Penguin Books UK",
-      "topics": [
-        "Philosophy & life lessons",
-        "Psychology & human behaviour"
-      ],
-      "category": "book",
-      "published": "2026-11-13T10:30:25+00:00",
-      "url": "https://www.youtube.com/watch?v=4Uxv2RF9ssI"
-    },
-    {
-      "id": "cHFcKnrlDh8",
-      "type": "youtube",
-      "title": "What Countries with Young Democracies Can Teach the World | Janelle A.N. Persaud | TED",
-      "channel": "TED",
-      "topics": [
-        "Communication & relationships",
-        "Science & technology"
-      ],
-      "category": "speaker",
-      "published": "2026-12-29T16:00:38+00:00",
-      "url": "https://www.youtube.com/watch?v=cHFcKnrlDh8"
-    },
-    {
-      "id": "_-yO_O55Tq0",
-      "type": "youtube",
-      "title": "Sophie Mackintosh is surprised by her writing #shorts #writingadvice #author #writingtips",
-      "channel": "Penguin Books UK",
-      "topics": [
-        "Philosophy & life lessons",
-        "Psychology & human behaviour"
-      ],
-      "category": "book",
-      "published": "2026-11-11T10:41:09+00:00",
-      "url": "https://www.youtube.com/watch?v=_-yO_O55Tq0"
-    },
-    {
-      "id": "lNczM3biUl4",
-      "type": "youtube",
-      "title": "The best writing advice from Elif Shafak #writingtips #elifshafak #bookpodcast #authoradvice",
-      "channel": "Penguin Books UK",
-      "topics": [
-        "Philosophy & life lessons",
-        "Psychology & human behaviour"
-      ],
-      "category": "book",
-      "published": "2026-11-06T12:00:08+00:00",
-      "url": "https://www.youtube.com/watch?v=lNczM3biUl4"
-    },
-    {
-      "id": "R1W7oToT6pU",
-      "type": "youtube",
-      "title": "Book recommendations for your TBR #bookrecommendations #shorts #podcasts",
-      "channel": "Penguin Books UK",
-      "topics": [
-        "Philosophy & life lessons",
-        "Psychology & human behaviour"
-      ],
-      "category": "book",
-      "published": "2026-11-05T12:00:22+00:00",
-      "url": "https://www.youtube.com/watch?v=R1W7oToT6pU"
+      "url": "https://www.youtube.com/watch?v=kPJtsFKl3EI",
+      "duration_seconds": 78
     },
     {
       "id": "1mWK9tYXtUE",
@@ -165,20 +113,92 @@
       ],
       "category": "speaker",
       "published": "2026-12-28T18:00:17+00:00",
-      "url": "https://www.youtube.com/watch?v=1mWK9tYXtUE"
+      "url": "https://www.youtube.com/watch?v=1mWK9tYXtUE",
+      "duration_seconds": 95
     },
     {
-      "id": "4B1bw2jCDBw",
+      "id": "fE2P6SKTvdI",
       "type": "youtube",
-      "title": "Is this the funniest family holiday book ever? #shorts #bookrecommendations #bookpodcast",
+      "title": "All the books you need to read #bookrecommendations #bookpodcast #projecthailmary",
       "channel": "Penguin Books UK",
       "topics": [
         "Philosophy & life lessons",
         "Psychology & human behaviour"
       ],
       "category": "book",
-      "published": "2026-11-03T12:00:32+00:00",
-      "url": "https://www.youtube.com/watch?v=4B1bw2jCDBw"
+      "published": "2026-11-15T11:00:36+00:00",
+      "url": "https://www.youtube.com/watch?v=fE2P6SKTvdI",
+      "duration_seconds": 48
+    },
+    {
+      "id": "4Uxv2RF9ssI",
+      "type": "youtube",
+      "title": "Book recommendations with Sophie Mackintosh #bookrecommendations #shorts #bookpodcast",
+      "channel": "Penguin Books UK",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-11-13T10:30:25+00:00",
+      "url": "https://www.youtube.com/watch?v=4Uxv2RF9ssI",
+      "duration_seconds": 57
+    },
+    {
+      "id": "_-yO_O55Tq0",
+      "type": "youtube",
+      "title": "Sophie Mackintosh is surprised by her writing #shorts #writingadvice #author #writingtips",
+      "channel": "Penguin Books UK",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-11-11T10:41:09+00:00",
+      "url": "https://www.youtube.com/watch?v=_-yO_O55Tq0",
+      "duration_seconds": 49
+    },
+    {
+      "id": "iLMFlndFpnU",
+      "type": "youtube",
+      "title": "Does time travel in film use real physics? #timetravel #physics",
+      "channel": "The Royal Institution",
+      "topics": [
+        "Science & technology",
+        "History & interesting facts"
+      ],
+      "category": "speaker",
+      "published": "2026-12-25T12:16:34+00:00",
+      "url": "https://www.youtube.com/watch?v=iLMFlndFpnU",
+      "duration_seconds": 61
+    },
+    {
+      "id": "lNczM3biUl4",
+      "type": "youtube",
+      "title": "The best writing advice from Elif Shafak #writingtips #elifshafak #bookpodcast #authoradvice",
+      "channel": "Penguin Books UK",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-11-06T12:00:08+00:00",
+      "url": "https://www.youtube.com/watch?v=lNczM3biUl4",
+      "duration_seconds": 59
+    },
+    {
+      "id": "R1W7oToT6pU",
+      "type": "youtube",
+      "title": "Book recommendations for your TBR #bookrecommendations #shorts #podcasts",
+      "channel": "Penguin Books UK",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-11-05T12:00:22+00:00",
+      "url": "https://www.youtube.com/watch?v=R1W7oToT6pU",
+      "duration_seconds": 53
     },
     {
       "id": "dKmZ_8zSYSk",
@@ -191,7 +211,22 @@
       ],
       "category": "book",
       "published": "2026-11-01T13:00:18+00:00",
-      "url": "https://www.youtube.com/watch?v=dKmZ_8zSYSk"
+      "url": "https://www.youtube.com/watch?v=dKmZ_8zSYSk",
+      "duration_seconds": 102
+    },
+    {
+      "id": "r6fq_i4A-lU",
+      "type": "youtube",
+      "title": "Do you have a similar lifespan to your parents?",
+      "channel": "The Royal Institution",
+      "topics": [
+        "Science & technology",
+        "History & interesting facts"
+      ],
+      "category": "speaker",
+      "published": "2026-12-22T18:00:32+00:00",
+      "url": "https://www.youtube.com/watch?v=r6fq_i4A-lU",
+      "duration_seconds": 79
     },
     {
       "id": "z7uFX22Y-8o",
@@ -204,33 +239,36 @@
       ],
       "category": "book",
       "published": "2026-10-31T12:30:31+00:00",
-      "url": "https://www.youtube.com/watch?v=z7uFX22Y-8o"
+      "url": "https://www.youtube.com/watch?v=z7uFX22Y-8o",
+      "duration_seconds": 102
     },
     {
-      "id": "bOYrhStFEAA",
+      "id": "RwmVCT715yc",
       "type": "youtube",
-      "title": "Why Your Best Investment Choice Is to Go Clean | Emmanuel Lagarrigue | TED",
-      "channel": "TED",
+      "title": "All reading is reading! #nationalyearofreading #goallin #podcast #shorts #books",
+      "channel": "Penguin Books UK",
       "topics": [
-        "Communication & relationships",
-        "Science & technology"
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
       ],
-      "category": "speaker",
-      "published": "2026-12-28T16:00:00+00:00",
-      "url": "https://www.youtube.com/watch?v=bOYrhStFEAA"
+      "category": "book",
+      "published": "2026-10-31T12:00:28+00:00",
+      "url": "https://www.youtube.com/watch?v=RwmVCT715yc",
+      "duration_seconds": 75
     },
     {
-      "id": "vvReakxFmAc",
+      "id": "ST4lABp1_Kc",
       "type": "youtube",
-      "title": "The 4-Billion-Year History of Sound on Earth | David George Haskell, Matthew Mikkelsen | TED",
-      "channel": "TED",
+      "title": "How do airbags know when to deploy? #scienceexplained #airbags #technology",
+      "channel": "The Royal Institution",
       "topics": [
-        "Communication & relationships",
-        "Science & technology"
+        "Science & technology",
+        "History & interesting facts"
       ],
       "category": "speaker",
-      "published": "2026-12-27T16:00:18+00:00",
-      "url": "https://www.youtube.com/watch?v=vvReakxFmAc"
+      "published": "2026-12-20T18:00:07+00:00",
+      "url": "https://www.youtube.com/watch?v=ST4lABp1_Kc",
+      "duration_seconds": 145
     }
   ]
 }

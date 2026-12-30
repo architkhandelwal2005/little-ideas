@@ -13,7 +13,7 @@ const CURATED = new Set(['Penguin Books UK','Penguin Random House','Simon & Schu
 // The user's personal backend endpoint; no tokens are stored in the PWA.
 const ENDPOINT_KEY = 'littleideas-refresh-endpoint-v1';
 const DEFAULT_ENDPOINT = 'https://little-ideas-refresh.architkhandelwal2005.workers.dev';
-const LAST_KEY = 'littleideas-live-feed-v3';
+const LAST_KEY = 'littleideas-live-feed-v4';
 let liveInProgress = false;
 let lastUpdated = '';
 let player = null, playerFrame = null, soundOn = false;
@@ -138,11 +138,12 @@ function normalize(item) {
   return {...v, title:String(item.title || (v.type === 'instagram' ? 'Instagram Reel / post' : 'YouTube video')).slice(0,230),
     channel:String(item.channel || 'Your collection').slice(0,100), published:String(item.published || ''),
     topics:Array.isArray(item.topics) ? item.topics.filter(t => TOPICS.includes(t)) : [],
-    category:['book','speaker'].includes(item.category)?item.category:'personal'};
+    category:['book','speaker'].includes(item.category)?item.category:'personal',
+    duration_seconds:Number.isInteger(item.duration_seconds)?item.duration_seconds:null};
 }
 function curate(items) {
   const unique=new Map();
-  for(const input of items){const x=normalize(input);if(x&&CURATED.has(x.channel))unique.set(x.id,x);}
+  for(const input of items){const x=normalize(input);if(x&&CURATED.has(x.channel)&&x.duration_seconds>=5&&x.duration_seconds<=180)unique.set(x.id,x);}
   const books=[...unique.values()].filter(x=>x.category==='book').sort((a,b)=>b.published.localeCompare(a.published));
   const speakers=[...unique.values()].filter(x=>x.category==='speaker').sort((a,b)=>b.published.localeCompare(a.published));
   if(!books.length)return speakers.slice(0,15);

@@ -1,46 +1,38 @@
 import assert from 'node:assert/strict';
 import worker from './worker.js';
-const old=globalThis.fetch;
-let failures=0;
-globalThis.fetch=async (url) => {
-  if (!String(url).includes('youtube.com/feeds/videos.xml')) throw Error('Unexpected network request');
-  const example='<feed xmlns="http://www.w3.org/2005/Atom"><entry><yt:videoId>8urzOH10LEM</yt:videoId><title>Author explains a book &amp; its ideas</title><published>2026-12-27T10:00:00+00:00</published></entry></feed>';
-  return new Response(example,{status:200});
+
+const realFetch=globalThis.fetch;
+const make=(id,category,seconds,channel=category==='book'?'Penguin Books UK':'TED')=>({
+  id,type:'youtube',title:'A useful idea',channel,category,duration_seconds:seconds,
+  published:'2026-12-28T00:00:00Z',topics:['Philosophy & life lessons'],url:'https://example.invalid/video'
+});
+const feed={updated:'2026-12-30T00:00:00Z',sources_ok:7,sources_total:7,items:[
+  make('AAAAAAAAAAA','book',50),make('BBBBBBBBBBB','book',180),
+  make('CCCCCCCCCCC','book',90),make('DDDDDDDDDDD','book',60),
+  make('EEEEEEEEEEE','speaker',45),make('FFFFFFFFFFF','speaker',60),
+  make('GGGGGGGGGGG','speaker',70),make('HHHHHHHHHHH','book',181),
+  make('IIIIIIIIIII','book',70,'Unapproved channel'),make('AAAAAAAAAAA','book',50)
+]};
+globalThis.fetch=async url=>{
+  assert.equal(String(url),'https://architkhandelwal2005.github.io/little-ideas/feed.json');
+  return new Response(JSON.stringify(feed));
 };
-const result=await worker.fetch(new Request('https://example.workers.dev/refresh'),{});
-const data=await result.json();
-assert.equal(result.status,200);
-assert.equal(data.sources_ok,7);
-assert.equal(data.items.length,1);
-assert.equal(data.items[0].title,'Author explains a book & its ideas');
-assert.equal(data.instagram_enabled,false);
-assert.equal(data.items[0].type,'youtube');
-assert.equal(data.items[0].category,'book');
-assert.ok(data.items.every(x=>!['Ali Abdaal','Charisma on Command'].includes(x.channel)));
-assert.ok(result.headers.get('Access-Control-Allow-Origin'));
-let sequence=0;
-globalThis.fetch=async url => {
-  if(!String(url).includes('youtube.com/feeds/videos.xml'))throw Error('No published seed in this test');
-  const id='AAAAAAAAAA'+sequence++;
-  return new Response(`<feed><entry><yt:videoId>${id}</yt:videoId><title>Author discusses book ideas</title><published>2026-12-27T10:00:00+00:00</published><media:description>Author discusses a book.</media:description></entry></feed>`);
-};
-const balanced=await (await worker.fetch(new Request('https://example.workers.dev/refresh'),{})).json();
-assert.ok(balanced.items.filter(x=>x.category==='book').length > balanced.items.filter(x=>x.category==='speaker').length);
-assert.ok(balanced.items.every(x=>!['Ali Abdaal','Charisma on Command'].includes(x.channel)));
-globalThis.fetch=async ()=>{failures++;throw Error('Blocked feed');};
-const bad=await worker.fetch(new Request('https://example.workers.dev/refresh'),{});
-const error=await bad.json();
-assert.equal(bad.status,503);
-assert.equal(error.errors.length,7);
-assert.equal(failures,8);
-globalThis.fetch=async url => {
-  if(String(url).includes('github.io'))return new Response(JSON.stringify({items:[{id:'8urzOH10LEM',type:'youtube',channel:'Penguin Books UK',url:'https://www.youtube.com/watch?v=8urzOH10LEM',title:'Book ideas',category:'book'}]}));
-  throw Error('Blocked feed');
-};
-const backup=await worker.fetch(new Request('https://example.workers.dev/refresh'),{});
-const backupData=await backup.json();
-assert.equal(backup.status,200);
-assert.equal(backupData.fallback,true);
-assert.equal(backupData.items.length,1);
-globalThis.fetch=old;
-console.log('PASS: Worker parsing, book-first balance, fallback, deduplication, CORS, and empty-feed failure');
+try {
+  const result=await worker.fetch(new Request('https://example.workers.dev/refresh'),{});
+  const data=await result.json();
+  assert.equal(result.status,200);
+  assert.equal(data.items.length,6);
+  assert.deepEqual(data.items.map(x=>x.category),['book','book','book','speaker','book','speaker']);
+  assert.ok(data.items.every(x=>x.duration_seconds<=180));
+  assert.equal(data.items[0].url,'https://www.youtube.com/watch?v=AAAAAAAAAAA');
+  assert.equal(data.instagram_enabled,false);
+  assert.equal(result.headers.get('Access-Control-Allow-Origin'),'*');
+  assert.equal((await worker.fetch(new Request('https://example.workers.dev/other'),{})).status,404);
+  assert.equal((await worker.fetch(new Request('https://example.workers.dev/refresh',{method:'OPTIONS'}),{})).status,204);
+
+  globalThis.fetch=async()=>{throw Error('Published feed unavailable');};
+  const failed=await worker.fetch(new Request('https://example.workers.dev/refresh'),{});
+  assert.equal(failed.status,503);
+  assert.match((await failed.json()).error,/Published feed unavailable/);
+} finally {globalThis.fetch=realFetch;}
+console.log('PASS: short duration, approved sources, book-first order, deduplication, CORS, and feed failure');
