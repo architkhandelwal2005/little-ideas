@@ -13,7 +13,7 @@ const CURATED = new Set(['Penguin Books UK','Penguin Random House','Simon & Schu
 // The user's personal backend endpoint; no tokens are stored in the PWA.
 const ENDPOINT_KEY = 'littleideas-refresh-endpoint-v1';
 const DEFAULT_ENDPOINT = 'https://little-ideas-refresh.architkhandelwal2005.workers.dev';
-const LAST_KEY = 'littleideas-live-feed-v2';
+const LAST_KEY = 'littleideas-live-feed-v3';
 let liveInProgress = false;
 let lastUpdated = '';
 let player = null, playerFrame = null, soundOn = false;
@@ -49,7 +49,7 @@ function loadLastLive() {
   try {
     const saved=JSON.parse(localStorage.getItem(LAST_KEY)||'null');
     if(saved?.items?.length){
-      youtube=saved.items.filter(x=>x.type==='youtube'&&CURATED.has(x.channel)).map(normalize).filter(Boolean);
+      youtube=curate(saved.items.filter(x=>x.type==='youtube'&&CURATED.has(x.channel)));
       instagram=saved.items.filter(x=>x.type==='instagram').map(normalize).filter(Boolean);
       lastUpdated=saved.updated || '';
       feedStatus.yt=youtube.length+' curated videos';
@@ -88,7 +88,7 @@ async function refreshNow() {
     if(!yt.length&&!ig.length)throw Error('Curated feeds are not available yet');
     if(yt.length || ig.length) {
       // A partial upstream failure must not erase existing posts from other sources.
-      if(yt.length) youtube=data.sources_ok===data.sources_total?yt:[...new Map([...yt,...youtube].map(x=>[x.id,x])).values()].slice(0,250);
+      if(yt.length) youtube=curate(data.sources_ok===data.sources_total?yt:[...yt,...youtube]);
       if(ig.length) instagram=[...new Map([...ig,...instagram].map(x=>[x.id,x])).values()].slice(0,250);
       lastUpdated=data.updated||new Date().toISOString();
       try{localStorage.setItem(LAST_KEY,JSON.stringify({updated:lastUpdated,items:[...youtube,...instagram]}));}catch{}
@@ -97,7 +97,7 @@ async function refreshNow() {
     const igLabel=data.instagram_enabled?(ig.length?ig.length+' Instagram posts':'Instagram API returned no posts'):'Instagram auto-discovery not connected';
     feedStatus.yt=youtube.length+' curated videos';
     feedStatus.ig=igLabel;
-    $('liveStatus').textContent=data.fallback?'Showing the published book selection while YouTube is temporarily unavailable. New posts will be checked automatically.':'Updated '+new Date(lastUpdated).toLocaleString()+'. '+yt.length+' curated videos fetched; '+igLabel+'.'+(failures.length?' '+failures.length+' source(s) failed.':'');
+    $('liveStatus').textContent=data.fallback?'Showing books from the published selection alongside available new talks. New posts will be checked automatically.':'Updated '+new Date(lastUpdated).toLocaleString()+'. '+yt.length+' curated videos fetched; '+igLabel+'.'+(failures.length?' '+failures.length+' source(s) failed.':'');
     render();
   } catch(err){
     $('liveStatus').textContent='Refresh failed: '+(err.name==='AbortError'?'request timed out':err.message)+'. Your previous feed is preserved.';
@@ -139,6 +139,16 @@ function normalize(item) {
     channel:String(item.channel || 'Your collection').slice(0,100), published:String(item.published || ''),
     topics:Array.isArray(item.topics) ? item.topics.filter(t => TOPICS.includes(t)) : [],
     category:['book','speaker'].includes(item.category)?item.category:'personal'};
+}
+function curate(items) {
+  const unique=new Map();
+  for(const input of items){const x=normalize(input);if(x&&CURATED.has(x.channel))unique.set(x.id,x);}
+  const books=[...unique.values()].filter(x=>x.category==='book').sort((a,b)=>b.published.localeCompare(a.published));
+  const speakers=[...unique.values()].filter(x=>x.category==='speaker').sort((a,b)=>b.published.localeCompare(a.published));
+  if(!books.length)return speakers.slice(0,15);
+  const result=[];
+  while(books.length){for(let i=0;i<3&&books.length;i++)result.push(books.shift());if(speakers.length)result.push(speakers.shift());}
+  return result.slice(0,250);
 }
 function allPosts() {
   const map = new Map();
@@ -264,7 +274,7 @@ async function refresh(url,kind) {
   try {
     const resp=await fetch(url+'?v='+Date.now(),{cache:'no-store'});if(!resp.ok)throw Error('HTTP '+resp.status);
     const data=await resp.json();
-    if(kind==='yt') {youtube=(data.items||[]).filter(x=>x.type==='youtube'&&CURATED.has(x.channel)).map(normalize).filter(Boolean); feedStatus.yt=youtube.length+' curated videos';}
+    if(kind==='yt') {youtube=curate((data.items||[]).filter(x=>x.type==='youtube'&&CURATED.has(x.channel))); feedStatus.yt=youtube.length+' curated videos';}
     else {instagram=(data.items||[]).map(normalize).filter(x=>x?.type==='instagram');feedStatus.ig=instagram.length ? 'Instagram '+instagram.length+' posts' : 'Instagram automatic discovery needs Meta access';}
     render();
   } catch {feedStatus[kind]=kind==='yt'?'YouTube feed unavailable/offline':'Instagram feed unavailable/offline';render();}
