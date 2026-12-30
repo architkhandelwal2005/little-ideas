@@ -16,6 +16,35 @@ const DEFAULT_ENDPOINT = 'https://little-ideas-refresh.architkhandelwal2005.work
 const LAST_KEY = 'littleideas-live-feed-v2';
 let liveInProgress = false;
 let lastUpdated = '';
+let player = null, playerFrame = null, soundOn = false;
+function initActivePlayer() {
+  const frame=$('sourceList').querySelector('.videoFrame iframe');
+  if(!frame||!window.YT?.Player||playerFrame===frame)return;
+  playerFrame=frame;
+  const controls=$('sourceList').querySelector('.reelControls');
+  try {
+    player=new window.YT.Player(frame,{events:{
+      onReady:event=>{
+        if(playerFrame!==frame)return;
+        frame.parentElement.classList.add('managed');
+        controls.hidden=false;
+        event.target.mute();
+        event.target.playVideo();
+      },
+      onStateChange:event=>{
+        const button=controls?.querySelector('[data-pause]');
+        if(button)button.textContent=event.data===1?'⏸ Pause':'▶ Play';
+      },
+      onAutoplayBlocked:()=>{const button=controls?.querySelector('[data-pause]');if(button)button.textContent='▶ Play';}
+    }});
+  } catch {player=null;playerFrame=null;}
+}
+function loadPlayerApi() {
+  if(window.YT?.Player){initActivePlayer();return;}
+  if(document.getElementById('youtube-player-api'))return;
+  window.onYouTubeIframeAPIReady=initActivePlayer;
+  const script=document.createElement('script');script.id='youtube-player-api';script.async=true;script.src='https://www.youtube.com/iframe_api';document.head.append(script);
+}
 function loadLastLive() {
   try {
     const saved=JSON.parse(localStorage.getItem(LAST_KEY)||'null');
@@ -131,11 +160,12 @@ function embed(i) {
   node.dataset.loaded = '1';
   if (x.type === 'youtube') {
     const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.id) + '?playsinline=1&autoplay=1&mute=1&rel=0';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.id) + '?playsinline=1&autoplay=1&mute=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
     frame.title = x.title; frame.loading = 'eager'; frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share');
     node.classList.add('videoFrame'); node.replaceChildren(frame);
+    loadPlayerApi();
   } else {
     const block = document.createElement('blockquote'); block.className = 'instagram-media';
     block.setAttribute('data-instgrm-permalink', x.url); block.setAttribute('data-instgrm-version', '14');
@@ -154,12 +184,13 @@ function contentMarkup(x,i) {
   const isSaved = state.saved.includes(id);
   const topics = x.topics.slice(0,2).map(t=>`<span class="topicPill">${esc(t)}</span>`).join('');
   const kind=x.category==='book'?'From books':x.category==='speaker'?'Expert speaker':'Your link';
-  return `<article class="sourcecard" data-card="${i}"><div class="reelMedia"><div class="mediaPlaceholder" id="media-${i}"><span>Loading original video…</span></div></div>
+  return `<article class="sourcecard" data-card="${i}"><div class="reelMedia"><div class="mediaPlaceholder" id="media-${i}"><span>Loading original video…</span></div>${x.type==='youtube'?'<div class="reelControls" hidden><button type="button" data-pause>▶ Play</button><button type="button" data-sound>🔊 Sound on</button><button type="button" data-native>Player controls</button></div>':''}</div>
     <div class="reelDetails"><div class="sourcehead"><span>${esc(kind)} · ${esc(x.channel)}</span><button class="sourceSave" data-save="${esc(id)}" aria-label="${isSaved?'Unsave':'Save'} video">${isSaved?'♥ Saved':'♡ Save'}</button></div>
     <h3>${esc(x.title)}</h3><div class="topicPills">${topics}</div><div class="cardActions"><a class="sourceLink" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Open on ${x.type==='youtube'?'YouTube':'Instagram'} ↗</a><button class="quietBtn" data-hide="${esc(id)}">Hide</button></div></div></article>`;
 }
 function render() {
   const arr = filtered();
+  if(player){try{player.destroy();}catch{}player=null;playerFrame=null;soundOn=false;}
   $('sourceCount').textContent = `${arr.length} ${arr.length===1?'video':'videos'} · ${state.saved.length} saved`;
   $('sourceUpdated').textContent = feedStatus.yt || 'Loading books and talks…';
   $('sourceList').classList.toggle('reelLayout',layout==='reels');
@@ -173,6 +204,9 @@ function render() {
     if(tab==='saved')render();else{const saved=state.saved.includes(key);b.textContent=saved?'♥ Saved':'♡ Save';b.setAttribute('aria-label',saved?'Unsave video':'Save video');$('sourceCount').textContent=`${arr.length} ${arr.length===1?'video':'videos'} · ${state.saved.length} saved`;}
   });
   $('sourceList').querySelectorAll('[data-hide]').forEach(b => b.onclick=()=>{state.hidden.push(b.dataset.hide);saveState();render();});
+  $('sourceList').querySelectorAll('[data-pause]').forEach(b=>b.onclick=()=>{if(!player)return;try{if(player.getPlayerState()===1)player.pauseVideo();else player.playVideo();}catch{}});
+  $('sourceList').querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{if(!player)return;try{soundOn=!soundOn;if(soundOn){player.unMute();player.playVideo();}else player.mute();b.textContent=soundOn?'🔇 Sound off':'🔊 Sound on';}catch{}});
+  $('sourceList').querySelectorAll('[data-native]').forEach(b=>b.onclick=()=>{const node=$('sourceList').querySelector('.videoFrame');if(!node)return;node.classList.toggle('managed');b.textContent=node.classList.contains('managed')?'Player controls':'Swipe mode';});
   $('sourceFilters').querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===tab));
   if(!watch.classList.contains('hidden')&&arr.length)embed(current);
 }
@@ -199,6 +233,7 @@ $('reelPrev').onclick=()=>{current=Math.max(0,current-1);render();};
 $('reelNext').onclick=()=>{current=Math.min(filtered().length-1,current+1);render();};
 let touchY=0,touchX=0;
 $('sourceList').addEventListener('touchstart',e=>{touchY=e.changedTouches[0].screenY;touchX=e.changedTouches[0].screenX;},{passive:true});
+$('sourceList').addEventListener('touchmove',e=>{if(e.target.closest('.videoFrame.managed')&&Math.abs(e.changedTouches[0].screenY-touchY)>12)e.preventDefault();},{passive:false});
 $('sourceList').addEventListener('touchend',e=>{const dy=e.changedTouches[0].screenY-touchY,dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.4){current=Math.max(0,Math.min(filtered().length-1,current+(dy<0?1:-1)));render();}},{passive:true});
 $('linkForm').onsubmit=e=>{e.preventDefault();const url = valid($('linkUrl').value.trim());
   if (!url) {notice('Paste a valid public YouTube video or Instagram Reel/post URL.');return;}

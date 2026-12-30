@@ -56,7 +56,7 @@ export default {
     const u=new URL(request.url);
     if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}});
     if(request.method!=='GET'||u.pathname!=='/refresh')return json({error:'Use GET /refresh'},404);
-    const cache=globalThis.caches?.default;
+    const cache=(/** @type {any} */ (globalThis)).caches?.default;
     const cacheKey=new Request(u.origin+'/refresh?curation=2');
     try {const hit=await cache?.match(cacheKey);if(hit)return hit;}catch{}
     const ytResults=await Promise.allSettled(CHANNELS.map(c=>youtubeOne(c)));
