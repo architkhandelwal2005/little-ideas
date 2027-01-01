@@ -1,9 +1,44 @@
 {
-  "updated": "2026-12-30T08:45:29.330520+00:00",
+  "updated": "2027-01-01T09:48:34.661827+00:00",
   "sources_ok": 7,
   "sources_total": 7,
-  "errors": [],
+  "errors": [
+    "bzx5GDLJRGY: duration check failed: ValueError",
+    "50TiXjkXdAY: duration check failed: ValueError",
+    "xXNChSrvZHc: duration check failed: ValueError",
+    "onpX6zk1ksc: duration check failed: ValueError",
+    "XIYkIWRXAtA: duration check failed: ValueError",
+    "jezPMP_ODZk: duration check failed: ValueError",
+    "zKMWLs3S9yg: duration check failed: ValueError",
+    "cgPAAt9Nd7o: duration check failed: ValueError",
+    "t8ZUiinrksw: duration check failed: ValueError",
+    "QW6a3Ovty44: duration check failed: ValueError",
+    "vlJgNKa8qUM: duration check failed: ValueError",
+    "4vUNqOeOVos: duration check failed: ValueError",
+    "t_L-FW6_xuE: duration check failed: ValueError",
+    "N4XRvLVGlvo: duration check failed: ValueError",
+    "lYHr5TjpVBE: duration check failed: ValueError",
+    "Ci0ph4--8CQ: duration check failed: ValueError",
+    "4hmZx4gv4Ro: duration check failed: ValueError",
+    "BydWNvvUuqA: duration check failed: ValueError",
+    "Wm_ty0r23iU: duration check failed: ValueError",
+    "cHFcKnrlDh8: duration check failed: ValueError"
+  ],
   "items": [
+    {
+      "id": "UYhUJg6UvHY",
+      "type": "youtube",
+      "title": "How Paige Lewis Created the Wild Characters of their Novel CANON",
+      "channel": "Penguin Random House",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-12-30T13:30:30+00:00",
+      "url": "https://www.youtube.com/watch?v=UYhUJg6UvHY",
+      "duration_seconds": 113
+    },
     {
       "id": "zz8SUQtkFxk",
       "type": "youtube",
@@ -33,20 +68,6 @@
       "duration_seconds": 57
     },
     {
-      "id": "58vpITulgJE",
-      "type": "youtube",
-      "title": "Marjan Kamali's career as a writer was ignited by her love for reading",
-      "channel": "Simon & Schuster Books",
-      "topics": [
-        "Philosophy & life lessons",
-        "History & interesting facts"
-      ],
-      "category": "book",
-      "published": "2026-12-24T17:30:24+00:00",
-      "url": "https://www.youtube.com/watch?v=58vpITulgJE",
-      "duration_seconds": 55
-    },
-    {
       "id": "lH4EOcF4ygI",
       "type": "youtube",
       "title": "If hearing your voice in a video makes you cringe, this might be the reason #TEDTalks",
@@ -59,6 +80,20 @@
       "published": "2026-12-29T18:00:14+00:00",
       "url": "https://www.youtube.com/watch?v=lH4EOcF4ygI",
       "duration_seconds": 90
+    },
+    {
+      "id": "58vpITulgJE",
+      "type": "youtube",
+      "title": "Marjan Kamali's career as a writer was ignited by her love for reading",
+      "channel": "Simon & Schuster Books",
+      "topics": [
+        "Philosophy & life lessons",
+        "History & interesting facts"
+      ],
+      "category": "book",
+      "published": "2026-12-24T17:30:24+00:00",
+      "url": "https://www.youtube.com/watch?v=58vpITulgJE",
+      "duration_seconds": 55
     },
     {
       "id": "vvhrlRwKbAM",
@@ -89,20 +124,6 @@
       "duration_seconds": 73
     },
     {
-      "id": "kPJtsFKl3EI",
-      "type": "youtube",
-      "title": "How Madeline Cash's debut novel Lost Lambs was published #bookspodcast #publishing #debut #booktube",
-      "channel": "Penguin Books UK",
-      "topics": [
-        "Philosophy & life lessons",
-        "Psychology & human behaviour"
-      ],
-      "category": "book",
-      "published": "2026-11-18T10:30:24+00:00",
-      "url": "https://www.youtube.com/watch?v=kPJtsFKl3EI",
-      "duration_seconds": 78
-    },
-    {
       "id": "1mWK9tYXtUE",
       "type": "youtube",
       "title": "Death is inevitable. Making peace with it is another story. #TEDTalks",
@@ -115,6 +136,20 @@
       "published": "2026-12-28T18:00:17+00:00",
       "url": "https://www.youtube.com/watch?v=1mWK9tYXtUE",
       "duration_seconds": 95
+    },
+    {
+      "id": "kPJtsFKl3EI",
+      "type": "youtube",
+      "title": "How Madeline Cash's debut novel Lost Lambs was published #bookspodcast #publishing #debut #booktube",
+      "channel": "Penguin Books UK",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-11-18T10:30:24+00:00",
+      "url": "https://www.youtube.com/watch?v=kPJtsFKl3EI",
+      "duration_seconds": 78
     },
     {
       "id": "fE2P6SKTvdI",
@@ -145,20 +180,6 @@
       "duration_seconds": 57
     },
     {
-      "id": "_-yO_O55Tq0",
-      "type": "youtube",
-      "title": "Sophie Mackintosh is surprised by her writing #shorts #writingadvice #author #writingtips",
-      "channel": "Penguin Books UK",
-      "topics": [
-        "Philosophy & life lessons",
-        "Psychology & human behaviour"
-      ],
-      "category": "book",
-      "published": "2026-11-11T10:41:09+00:00",
-      "url": "https://www.youtube.com/watch?v=_-yO_O55Tq0",
-      "duration_seconds": 49
-    },
-    {
       "id": "iLMFlndFpnU",
       "type": "youtube",
       "title": "Does time travel in film use real physics? #timetravel #physics",
@@ -171,6 +192,20 @@
       "published": "2026-12-25T12:16:34+00:00",
       "url": "https://www.youtube.com/watch?v=iLMFlndFpnU",
       "duration_seconds": 61
+    },
+    {
+      "id": "_-yO_O55Tq0",
+      "type": "youtube",
+      "title": "Sophie Mackintosh is surprised by her writing #shorts #writingadvice #author #writingtips",
+      "channel": "Penguin Books UK",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-11-11T10:41:09+00:00",
+      "url": "https://www.youtube.com/watch?v=_-yO_O55Tq0",
+      "duration_seconds": 49
     },
     {
       "id": "lNczM3biUl4",
@@ -201,20 +236,6 @@
       "duration_seconds": 53
     },
     {
-      "id": "dKmZ_8zSYSk",
-      "type": "youtube",
-      "title": "How does illustration inspire children? #books #podcast #shorts #nationalyearofreading #goallin",
-      "channel": "Penguin Books UK",
-      "topics": [
-        "Philosophy & life lessons",
-        "Psychology & human behaviour"
-      ],
-      "category": "book",
-      "published": "2026-11-01T13:00:18+00:00",
-      "url": "https://www.youtube.com/watch?v=dKmZ_8zSYSk",
-      "duration_seconds": 102
-    },
-    {
       "id": "r6fq_i4A-lU",
       "type": "youtube",
       "title": "Do you have a similar lifespan to your parents?",
@@ -227,6 +248,20 @@
       "published": "2026-12-22T18:00:32+00:00",
       "url": "https://www.youtube.com/watch?v=r6fq_i4A-lU",
       "duration_seconds": 79
+    },
+    {
+      "id": "dKmZ_8zSYSk",
+      "type": "youtube",
+      "title": "How does illustration inspire children? #books #podcast #shorts #nationalyearofreading #goallin",
+      "channel": "Penguin Books UK",
+      "topics": [
+        "Philosophy & life lessons",
+        "Psychology & human behaviour"
+      ],
+      "category": "book",
+      "published": "2026-11-01T13:00:18+00:00",
+      "url": "https://www.youtube.com/watch?v=dKmZ_8zSYSk",
+      "duration_seconds": 102
     },
     {
       "id": "z7uFX22Y-8o",
