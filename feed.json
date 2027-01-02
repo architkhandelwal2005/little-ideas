@@ -1,28 +1,28 @@
 {
-  "updated": "2027-01-01T09:48:34.661827+00:00",
+  "updated": "2027-01-02T09:11:53.308931+00:00",
   "sources_ok": 7,
   "sources_total": 7,
   "errors": [
-    "bzx5GDLJRGY: duration check failed: ValueError",
-    "50TiXjkXdAY: duration check failed: ValueError",
     "xXNChSrvZHc: duration check failed: ValueError",
-    "onpX6zk1ksc: duration check failed: ValueError",
     "XIYkIWRXAtA: duration check failed: ValueError",
+    "bzx5GDLJRGY: duration check failed: ValueError",
     "jezPMP_ODZk: duration check failed: ValueError",
-    "zKMWLs3S9yg: duration check failed: ValueError",
-    "cgPAAt9Nd7o: duration check failed: ValueError",
-    "t8ZUiinrksw: duration check failed: ValueError",
+    "50TiXjkXdAY: duration check failed: ValueError",
+    "onpX6zk1ksc: duration check failed: ValueError",
     "QW6a3Ovty44: duration check failed: ValueError",
-    "vlJgNKa8qUM: duration check failed: ValueError",
+    "zKMWLs3S9yg: duration check failed: ValueError",
+    "aJzbYdFsq5A: duration check failed: ValueError",
+    "t8ZUiinrksw: duration check failed: ValueError",
+    "cgPAAt9Nd7o: duration check failed: ValueError",
     "4vUNqOeOVos: duration check failed: ValueError",
-    "t_L-FW6_xuE: duration check failed: ValueError",
     "N4XRvLVGlvo: duration check failed: ValueError",
-    "lYHr5TjpVBE: duration check failed: ValueError",
+    "t_L-FW6_xuE: duration check failed: ValueError",
+    "vlJgNKa8qUM: duration check failed: ValueError",
     "Ci0ph4--8CQ: duration check failed: ValueError",
+    "DanhRCLSFxw: duration check failed: ValueError",
     "4hmZx4gv4Ro: duration check failed: ValueError",
     "BydWNvvUuqA: duration check failed: ValueError",
-    "Wm_ty0r23iU: duration check failed: ValueError",
-    "cHFcKnrlDh8: duration check failed: ValueError"
+    "Wm_ty0r23iU: duration check failed: ValueError"
   ],
   "items": [
     {
@@ -68,18 +68,18 @@
       "duration_seconds": 57
     },
     {
-      "id": "lH4EOcF4ygI",
+      "id": "UoHp3hhbXFg",
       "type": "youtube",
-      "title": "If hearing your voice in a video makes you cringe, this might be the reason #TEDTalks",
+      "title": "This year, make sure friendship gets a spot on your calendar #TEDTalks",
       "channel": "TED",
       "topics": [
         "Communication & relationships",
         "Science & technology"
       ],
       "category": "speaker",
-      "published": "2026-12-29T18:00:14+00:00",
-      "url": "https://www.youtube.com/watch?v=lH4EOcF4ygI",
-      "duration_seconds": 90
+      "published": "2027-01-01T18:00:39+00:00",
+      "url": "https://www.youtube.com/watch?v=UoHp3hhbXFg",
+      "duration_seconds": 60
     },
     {
       "id": "58vpITulgJE",
@@ -124,18 +124,18 @@
       "duration_seconds": 73
     },
     {
-      "id": "1mWK9tYXtUE",
+      "id": "lH4EOcF4ygI",
       "type": "youtube",
-      "title": "Death is inevitable. Making peace with it is another story. #TEDTalks",
+      "title": "If hearing your voice in a video makes you cringe, this might be the reason #TEDTalks",
       "channel": "TED",
       "topics": [
         "Communication & relationships",
         "Science & technology"
       ],
       "category": "speaker",
-      "published": "2026-12-28T18:00:17+00:00",
-      "url": "https://www.youtube.com/watch?v=1mWK9tYXtUE",
-      "duration_seconds": 95
+      "published": "2026-12-29T18:00:14+00:00",
+      "url": "https://www.youtube.com/watch?v=lH4EOcF4ygI",
+      "duration_seconds": 90
     },
     {
       "id": "kPJtsFKl3EI",
@@ -180,18 +180,18 @@
       "duration_seconds": 57
     },
     {
-      "id": "iLMFlndFpnU",
+      "id": "1mWK9tYXtUE",
       "type": "youtube",
-      "title": "Does time travel in film use real physics? #timetravel #physics",
-      "channel": "The Royal Institution",
+      "title": "Death is inevitable. Making peace with it is another story. #TEDTalks",
+      "channel": "TED",
       "topics": [
-        "Science & technology",
-        "History & interesting facts"
+        "Communication & relationships",
+        "Science & technology"
       ],
       "category": "speaker",
-      "published": "2026-12-25T12:16:34+00:00",
-      "url": "https://www.youtube.com/watch?v=iLMFlndFpnU",
-      "duration_seconds": 61
+      "published": "2026-12-28T18:00:17+00:00",
+      "url": "https://www.youtube.com/watch?v=1mWK9tYXtUE",
+      "duration_seconds": 95
     },
     {
       "id": "_-yO_O55Tq0",
@@ -236,18 +236,18 @@
       "duration_seconds": 53
     },
     {
-      "id": "r6fq_i4A-lU",
+      "id": "iLMFlndFpnU",
       "type": "youtube",
-      "title": "Do you have a similar lifespan to your parents?",
+      "title": "Does time travel in film use real physics? #timetravel #physics",
       "channel": "The Royal Institution",
       "topics": [
         "Science & technology",
         "History & interesting facts"
       ],
       "category": "speaker",
-      "published": "2026-12-22T18:00:32+00:00",
-      "url": "https://www.youtube.com/watch?v=r6fq_i4A-lU",
-      "duration_seconds": 79
+      "published": "2026-12-25T12:16:34+00:00",
+      "url": "https://www.youtube.com/watch?v=iLMFlndFpnU",
+      "duration_seconds": 61
     },
     {
       "id": "dKmZ_8zSYSk",
@@ -292,18 +292,18 @@
       "duration_seconds": 75
     },
     {
-      "id": "ST4lABp1_Kc",
+      "id": "r6fq_i4A-lU",
       "type": "youtube",
-      "title": "How do airbags know when to deploy? #scienceexplained #airbags #technology",
+      "title": "Do you have a similar lifespan to your parents?",
       "channel": "The Royal Institution",
       "topics": [
         "Science & technology",
         "History & interesting facts"
       ],
       "category": "speaker",
-      "published": "2026-12-20T18:00:07+00:00",
-      "url": "https://www.youtube.com/watch?v=ST4lABp1_Kc",
-      "duration_seconds": 145
+      "published": "2026-12-22T18:00:32+00:00",
+      "url": "https://www.youtube.com/watch?v=r6fq_i4A-lU",
+      "duration_seconds": 79
     }
   ]
 }
